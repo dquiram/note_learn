@@ -1,38 +1,332 @@
-.App {
-  text-align: center;
+/* ---------- Layout / phone basics ---------- */
+
+:root {
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --line: #cbd5e1;
+  --ok: #16a34a;
+  --bad: #dc2626;
+  --key-hit: #fde68a;
+  --key-white-h: 190px;
+  --key-black-h: 118px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+html,
+body,
+#root {
+  height: 100%;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+body {
+  background: var(--bg);
+  color: var(--fg);
+  /* No double-tap zoom delay on buttons; pinch zoom still works. */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.btn:active {
+  background: #e2e8f0;
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+  font-size: 18px;
+  min-height: 52px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn-primary:active {
+  background: #1d4ed8;
+}
+
+/* ---------- Setup screen ---------- */
+
+.setup {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 20px;
+  padding: calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right))
+    calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+  text-align: center;
 }
 
-.App-link {
-  color: #61dafb;
+.setup h1 {
+  margin: 0;
+  font-size: 28px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.setup-sub {
+  margin: 0;
+  color: var(--muted);
+}
+
+.setup-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.setup-group legend {
+  width: 100%;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.choice-row {
+  display: flex;
+  gap: 10px;
+}
+
+.choice {
+  flex: 1;
+  min-height: 52px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.choice.is-on {
+  border-color: var(--accent);
+  background: #dbeafe;
+  font-weight: 600;
+}
+
+.setup-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  text-align: left;
+  max-width: 320px;
+  cursor: pointer;
+}
+
+.setup-check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.install {
+  margin-top: 4px;
+}
+
+.install-hint {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 320px;
+}
+
+/* ---------- Practice screen ---------- */
+
+.practice {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.practice-top {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 0;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.prompt {
+  margin: 8px 12px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.staff {
+  width: 100%;
+  max-width: 480px;
+  padding: 0 8px;
+}
+
+.message {
+  margin: 0;
+  min-height: 28px;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* ---------- Piano keyboard ---------- */
+
+.keyboard-scroll {
+  width: 100%;
+  margin-top: auto; /* sit at the bottom of the screen, within thumb reach */
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #1e293b;
+}
+
+.keyboard {
+  position: relative;
+  height: var(--key-white-h);
+}
+
+.white-keys {
+  display: flex;
+  height: 100%;
+}
+
+.key-white {
+  flex: none;
+  height: 100%;
+  position: relative;
+  border: 1px solid #334155;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: #ffffff;
+  padding: 0;
+  cursor: pointer;
+}
+
+.key-white:active,
+.key-white.is-hit {
+  background: var(--key-hit);
+}
+
+.key-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  font-size: 11px;
+  color: #475569;
+  pointer-events: none;
+}
+
+.key-label.is-c {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.key-black {
+  position: absolute;
+  top: 0;
+  height: var(--key-black-h);
+  z-index: 2;
+  border: 1px solid #000000;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  background: #111827;
+  padding: 0;
+  cursor: pointer;
+}
+
+.key-black:active,
+.key-black.is-hit {
+  background: #6b7280;
+}
+
+/* Short screens (phone held sideways): shrink the keys so the staff still fits. */
+@media (max-height: 500px) {
+  :root {
+    --key-white-h: 110px;
+    --key-black-h: 68px;
   }
-  to {
-    transform: rotate(360deg);
+  .staff {
+    max-width: 250px;
+  }
+  .prompt {
+    display: none;
+  }
+  .practice-top {
+    padding-top: 6px;
+  }
+  .btn-small {
+    min-height: 36px;
+    padding: 4px 12px;
+  }
+  .message {
+    min-height: 24px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #334155;
+  }
+  .btn,
+  .choice {
+    background: #111a2e;
+    color: var(--fg);
+  }
+  .btn:active {
+    background: #1e293b;
+  }
+  .choice.is-on {
+    background: #1e3a8a;
+  }
+  /* VexFlow draws in black by default: keep the staff readable on dark. */
+  .staff svg {
+    filter: invert(1) hue-rotate(180deg);
   }
 }

@@ -1,46 +1,56 @@
-# Getting Started with Create React App
+# Piano Note Reader
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Practice reading notes on the treble and bass staff and finding them on a piano keyboard.
+A note (or a triad) is shown on the staff; tap the matching key. Works in the browser,
+installs on a phone as an app, and runs offline once installed.
 
-## Available Scripts
+Built with React (Create React App), [VexFlow](https://www.vexflow.com/) for the staff and
+[Tone.js](https://tonejs.github.io/) for sound.
 
-In the project directory, you can run:
+## Run it on your computer
 
-### `npm start`
+```
+npm install
+npm start          # http://localhost:3000
+npm run build      # production build into build/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Put it on your phone (GitHub Pages)
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+The app is a PWA (web app manifest + service worker), so it is "installed" from a web address.
+`package.json` has `"homepage": "."`, so the build works from any sub-path such as
+`https://<user>.github.io/note_learn/`.
 
-### `npm test`
+### Option A: one command from your PC
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Push the code to GitHub (`main` branch).
+2. Run `npm run deploy`. This builds the app and publishes `build/` to a `gh-pages` branch.
+3. On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch →
+   `gh-pages` / `(root)` → Save**.
+4. After a minute the app is at `https://<user>.github.io/note_learn/`.
+   Run `npm run deploy` again whenever you change something.
 
-### `npm run build`
+### Option B: automatic deploy on every push (GitHub Actions)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Create the folder `.github/workflows/` and move `docs/github-pages-workflow.yml` there
+   (as `pages.yml`).
+2. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Every push to `main` now builds and publishes the site. No `gh-pages` branch is needed.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Install on the phone
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Android (Chrome):** open the address, tap **Install as app** on the start screen
+  (or the browser menu → *Install app*).
+- **iPhone (Safari):** open the address, tap **Share → Add to Home Screen**.
 
-### `npm run eject`
+It then opens full-screen like a normal app and works without a connection after the first load.
+Pages is free for public repositories.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Notes
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- The keyboard covers C2–C6, which is all the exercises use, and scrolls sideways on a phone.
+  Landscape shows more keys at once. If you add exercises with a wider range, change `KEY_MIN` /
+  `KEY_MAX` in `src/PianoKeyboard.tsx`.
+- `public/service-worker.js` caches the app for offline use. After a deploy, the new version is
+  picked up the next time the app is opened with a connection.
+- On older iPhones, sound is muted while the ring/silent switch is on silent.
